@@ -22,7 +22,7 @@ Intended users include patients' families, blood donors, students, guardians, vo
 
 ## 2. SDG 17 alignment
 
-[Target 17.17](https://sdgs.un.org/goals/goal17) calls for encouraging and promoting effective public, public-private and civil society partnerships, building on experience and resource-sharing strategies. ShareBridge supports civil society collaboration by giving individuals and organizations a common way to identify needs, contribute resources and coordinate a response. Organizations can participate in their own capacity; for example, a community library could offer a learning space while a volunteer teaches and another contributor supplies materials.
+[Target 17.17](https://sdgs.un.org/goals/goal17) calls for encouraging and promoting effective public, public-private and civil society partnerships, building on experience and resource-sharing strategies. ShareBridge supports civil society collaboration by giving individuals and organizations a common way to identify needs, contribute resources and coordinate a response. Organizations can participate in their own capacity; for example a community library could offer a learning space while a volunteer teaches and another contributor supplies materials.
 
 Blood, education and item redistribution are three use cases of the same resource-sharing model. ShareBridge does not claim formal partnerships with any hospital, NGO, government agency or company, or verified progress toward an official UN indicator. Adoption and impact have not yet been measured with real users.
 
