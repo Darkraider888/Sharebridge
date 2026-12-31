@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+/* One variable font covers Bangla and English, so slow connections download as little as possible. */
+@font-face {
+  font-family: 'Noto Sans Bengali';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2') format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: 'Noto Sans Bengali';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+  Colours come from Bangladeshi textiles: white cotton, indigo thread, alta red, neel blue and paddy green,
+  the materials of a nakshi kantha quilt, where old cloth is stitched into something new.
+  Every text colour below has at least 4.5:1 contrast on the surfaces it is used on.
+*/
+:root {
+  color-scheme: light;
+  --bg: #f8faf9;
+  --surface: #ffffff;
+  --sunk: #eef2f2;
+  --ink: #1b2b36;
+  --ink-soft: #4a5b66;
+  --line: #d3dcde;
+  --field: #71828c;
+  --focus: #b35c00;
+  --bad: #a92018;
+  --bad-tint: #fdeceb;
+  --good: #1e6b3c;
+  --good-tint: #e3f4e8;
+  --m: #23435a;
+  --m-on: #ffffff;
+  --m-tint: #e4ecf1;
+  --m-line: #a9bfcd;
+}
+[data-module='blood'] { --m: #ad261d; --m-tint: #fce7e5; --m-line: #e5a19b; }
+[data-module='knowledge'] { --m: #1c5a9c; --m-tint: #e3eefa; --m-line: #9dc0e6; }
+[data-module='home'] { --m: #1e6b3c; --m-tint: #e1f3e6; --m-line: #96cba9; }
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #23272a;
+  --surface: #2d3236;
+  --sunk: #1d2023;
+  --ink: #eef1f1;
+  --ink-soft: #bcc6ca;
+  --line: #454d52;
+  --field: #8f9ca2;
+  --focus: #ffc266;
+  --bad: #ffb3ac;
+  --bad-tint: #4a2a29;
+  --good: #97d8ae;
+  --good-tint: #25402f;
+  --m: #b9d3e4;
+  --m-on: #14242f;
+  --m-tint: #34424c;
+  --m-line: #5f7888;
+}
+[data-theme='dark'] [data-module='blood'] { --m: #f7aca5; --m-on: #3b0f0b; --m-tint: #4a2d2c; --m-line: #94625e; }
+[data-theme='dark'] [data-module='knowledge'] { --m: #a5ccf5; --m-on: #0b2542; --m-tint: #293f57; --m-line: #587ca3; }
+[data-theme='dark'] [data-module='home'] { --m: #97d8ae; --m-on: #0a2a16; --m-tint: #284333; --m-line: #568268; }
+
+@theme inline {
+  --font-sans: 'Noto Sans Bengali', 'Nirmala UI', Vrinda, 'Kohinoor Bangla', 'Bangla Sangam MN', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-bad: var(--bad);
+  --color-bad-tint: var(--bad-tint);
+  --color-good: var(--good);
+  --color-good-tint: var(--good-tint);
+  --color-m: var(--m);
+  --color-m-on: var(--m-on);
+  --color-m-tint: var(--m-tint);
+  --color-m-line: var(--m-line);
+}
+
+/* Everything is sized in rem, so the text size setting scales the whole interface together. */
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+html[data-size='large'] { font-size: 118.75%; }
+html[data-size='xlarge'] { font-size: 134%; }
+html[data-size='huge'] { font-size: 150%; }
+
+@layer base {
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.65; overflow-wrap: anywhere; }
+  h1, h2, h3 { line-height: 1.35; font-weight: 700; text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  ::placeholder { color: var(--ink-soft); opacity: 0.85; }
+  dialog::backdrop { background: rgb(10 18 24 / 0.55); }
+}
+
+@layer components {
+  .page { max-width: 46rem; margin-inline: auto; padding-inline: 1rem; }
+
+  /* A running stitch. It joins things that belong together and never appears as plain decoration. */
+  .stitch { height: 3px; background: repeating-linear-gradient(90deg, var(--m) 0 11px, transparent 11px 19px); border-radius: 2px; }
+  .stitch-down { width: 3px; background: repeating-linear-gradient(180deg, var(--m) 0 9px, transparent 9px 16px); border-radius: 2px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3.1rem; padding: 0.6rem 1.2rem;
+    border-radius: 0.8rem; border: 2px solid transparent; font-weight: 650; line-height: 1.35; text-align: center; text-decoration: none;
+  }
+  .btn > svg { flex: none; }
+  .btn-main { background: var(--m); color: var(--m-on); }
+  .btn-main:hover { filter: brightness(1.12); }
+  .btn-soft { background: var(--surface); color: var(--m); border-color: var(--m-line); }
+  .btn-soft:hover { background: var(--m-tint); }
+  .btn-plain { background: transparent; color: var(--ink); min-height: 2.75rem; padding: 0.4rem 0.75rem; }
+  .btn-plain:hover { background: var(--sunk); }
+  .btn-bad { background: transparent; color: var(--bad); border-color: currentColor; }
+  .btn:disabled { opacity: 0.6; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+  .field {
+    width: 100%; min-height: 3.1rem; padding: 0.6rem 0.85rem; border: 2px solid var(--field); border-radius: 0.7rem; background: var(--surface); color: var(--ink);
+  }
+  select.field { appearance: none; padding-right: 2.6rem; }
+  textarea.field { min-height: 6rem; line-height: 1.6; }
+  .field[aria-invalid='true'] { border-color: var(--bad); background: var(--bad-tint); }
+
+  .tile { position: relative; display: flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.55rem 0.8rem; text-align: center; border: 2px solid var(--field); border-radius: 0.7rem; background: var(--surface); font-weight: 600; line-height: 1.35; cursor: pointer; }
+  .tile:hover { background: var(--m-tint); }
+  .tile:has(input:checked) { background: var(--m); border-color: var(--m); color: var(--m-on); }
+  .tile:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .tile input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  .chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.65rem; border-radius: 0.5rem; font-size: 0.9rem; font-weight: 600; line-height: 1.55; background: var(--m-tint); color: var(--m); }
+  .chip-strong { background: var(--m); color: var(--m-on); }
+  .chip-quiet { background: var(--sunk); color: var(--ink-soft); }
+
+  .link { color: var(--m); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+}
+
+/* The home cards. The thread moves only when someone points at or reaches a card. */
+.door rect { stroke: var(--m); stroke-width: 2.5; stroke-dasharray: 11 8; stroke-linecap: round; fill: none; }
+.door:hover rect, .door:focus-visible rect { animation: sew 0.9s linear infinite; }
+@keyframes sew { to { stroke-dashoffset: -19; } }
+
+.sheet { animation: rise 0.16s ease-out; }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+}
