@@ -13,6 +13,8 @@ Bangla-first community resource sharing for Bangladesh. Built for the SEU CS Spa
 | Public documentation | [/docs](https://sharebridge-6q57.onrender.com/docs) |
 | Source | [GitHub repository](https://github.com/Darkraider888/Sharebridge) |
 | Health check | [/api/health](https://sharebridge-6q57.onrender.com/api/health) |
+<img width="817" height="486" alt="image" src="https://github.com/user-attachments/assets/b62c4ce9-e2cf-4b20-8887-25fe8c3de748" />
+
 
 ## 1. Problem and intended users
 
